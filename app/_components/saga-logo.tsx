@@ -1,4 +1,4 @@
-export const SagaLogo = ({ inverted = false, size = "md" }) => {
+export const SagaLogo = ({ inverted = false, size = "md", showTagline = true }) => {
   const dimensions =
     size === "sm"
       ? { w: 40, h: 42 }
@@ -89,13 +89,13 @@ export const SagaLogo = ({ inverted = false, size = "md" }) => {
         >
           Saga Of Souls
         </span>
-        <span
+        {showTagline && <span
           className={`text-[9px] uppercase tracking-[0.28em] font-semibold mt-0.5 ${
             inverted ? "text-[#FDE2E4]" : "text-[#9E1928]"
           }`}
         >
           Fine Art Films &amp; Stills
-        </span>
+        </span>}
       </div>
     </div>
   );

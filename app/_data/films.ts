@@ -84,3 +84,5 @@ export const FILMS_CATALOG = [
       "Barefoot on the golden sands of South Goa, Dev & Tara brought together loved ones from across three continents for an unforgettable coastal celebration."
   }
 ];
+
+export type FilmEntry = (typeof FILMS_CATALOG)[number];

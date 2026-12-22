@@ -1,0 +1,89 @@
+.hero {
+  min-height: 510px;
+  height: min(75vh, 770px);
+  position: relative;
+  isolation: isolate;
+  border-radius: 15px;
+  background: #4a252a;
+  overflow: hidden;
+  color: white;
+  animation: appear .8s ease both;
+}
+.heroSlides, .heroSlide { position: absolute; inset: 0; overflow: hidden; }
+.heroVideo { width: 100%; height: 100%; object-fit: cover; object-position: center; background: #4a252a; }
+.slideInRight { animation: slideInRight .8s cubic-bezier(.65,.05,.25,1) both; }
+.slideOutLeft { animation: slideOutLeft .8s cubic-bezier(.65,.05,.25,1) both; }
+.slideInLeft { animation: slideInLeft .8s cubic-bezier(.65,.05,.25,1) both; }
+.slideOutRight { animation: slideOutRight .8s cubic-bezier(.65,.05,.25,1) both; }
+.heroShade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(26,10,12,.64), transparent 80%), linear-gradient(0deg, rgba(28,10,13,.62), transparent 60%); }
+.heroContent { position: absolute; bottom: 14%; left: clamp(28px, 6vw, 92px); max-width: 85%; animation: appear .8s ease .15s both; }
+.heroLocation { font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 14px; }
+.heroContent h1 { font-size: clamp(64px, 7vw, 118px); line-height: .91; letter-spacing: -.055em; font-weight: 500; max-width: 740px; }
+.heroWatch { display: inline-flex; gap: 10px; align-items: center; margin-top: 28px; border: 1px solid #ffffffa0; border-radius: 100px; padding: 12px 19px; color: white; font-size: 13px; cursor: pointer; background: #ffffff10; backdrop-filter: blur(6px); transition: background .25s, color .25s; }
+.heroWatch:hover { background: #fff; color: var(--wine); }
+.heroScroll { display: grid; place-items: center; position: absolute; bottom: 24px; left: clamp(28px, 6vw, 92px); color: #fff; animation: float 2.6s ease infinite; }
+.heroControls { position: absolute; display: flex; gap: 8px; align-items: center; bottom: 24px; right: 25px; }
+.slideNumber { font-size: 11px; font-variant-numeric: tabular-nums; letter-spacing: .13em; margin-right: 8px; }
+.heroControls > button { color: #fff; border-color: #ffffff70; background: #00000018; }
+.heroControls > button:hover { background: #fff; color: var(--wine); }
+
+.filmsSection { padding: clamp(60px, 8vw, 106px) 0 clamp(54px, 7vw, 95px); }
+.sectionHeading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 25px; }
+.sectionHeading h2 { font-size: clamp(45px, 5vw, 76px); font-weight: 500; line-height: 1; letter-spacing: -.045em; }
+.sectionHeading em { color: var(--wine); }
+.sectionControls { display: flex; gap: 8px; }
+.filmStrip { display: flex; gap: 18px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #dcb6ba transparent; padding-bottom: 12px; scroll-snap-type: x mandatory; scroll-behavior: smooth; }
+.filmCard { position: relative; flex: 0 0 clamp(260px, 37%, 435px); aspect-ratio: 16 / 9; scroll-snap-align: start; overflow: hidden; border-radius: 9px; isolation: isolate; background: #512f34; cursor: pointer; }
+.filmCard img { object-fit: cover; transition: transform .6s cubic-bezier(.2,.75,.3,1); }
+.filmCard:hover img { transform: scale(1.055); }
+.filmShade { position: absolute; inset: 0; background: linear-gradient(0deg, #18090c70, transparent 55%); }
+.filmPlay { position: absolute; bottom: 14px; left: 14px; width: 36px; height: 36px; border-radius: 50%; color: #fff; background: #ffffff26; border: 1px solid #ffffff8c; display: grid; place-items: center; backdrop-filter: blur(5px); }
+.filmCard:hover .filmPlay { background: #fff; color: var(--wine); }
+.filmDuration { position: absolute; color: #fff; bottom: 24px; left: 61px; font-size: 11px; letter-spacing: .06em; }
+.moreFilms { text-align: center; margin-top: 28px; }
+
+.testimonialSection { margin-bottom: clamp(66px, 9vw, 116px); }
+.testimonialGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.testimonialCard { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: clamp(18px, 1.8vw, 24px); border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+.quoteMark { height: 28px; color: var(--wine); font-family: Georgia, serif; font-size: 54px; line-height: 1; }
+.testimonialCard blockquote { font-size: clamp(18px, 1.55vw, 22px); line-height: 1.35; font-weight: 500; margin: 6px 0 16px; }
+.testimonialCard figcaption { display: flex; align-items: center; gap: 11px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; font-weight: 500; }
+.testimonialCard figcaption img { width: 40px; height: 40px; object-fit: cover; border-radius: 50%; }
+.testimonialCard figcaption small { display: block; margin-top: 3px; color: #73585a; font-size: 10px; font-weight: 400; }
+
+
+
+@keyframes appear { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes slideOutLeft { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes slideInLeft { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes slideOutRight { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+@keyframes heroExit { 0%, 65% { translate: 0 0; } 100% { translate: 0 -18px; } }
+@supports (animation-timeline: view()) {
+  .hero { animation: appear .8s ease both, heroExit linear both; animation-timeline: auto, view(); }
+}
+
+@media (max-width: 920px) {
+  .testimonialGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .testimonialCard:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 700px) {
+  .hero { min-height: 480px; height: 68svh; border-radius: 11px; }
+  .heroContent { left: 23px; bottom: 16%; }
+  .heroContent h1 { font-size: clamp(51px, 13vw, 75px); }
+  .heroLocation { font-size: 10px; max-width: 240px; }
+  .heroScroll { left: 23px; bottom: 23px; }
+  .heroControls { bottom: 20px; right: 18px; }
+  .filmsSection { padding: 58px 0; }
+  .filmCard { flex-basis: 76%; }
+  .filmStrip { gap: 12px; }
+  .testimonialSection { margin-bottom: 58px; }
+  .testimonialGrid { grid-template-columns: 1fr; }
+  .testimonialCard:last-child { grid-column: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slideOutLeft, .slideOutRight { visibility: hidden; }
+}

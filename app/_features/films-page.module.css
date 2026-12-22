@@ -1,0 +1,100 @@
+.title {
+  display: grid;
+  place-items: center;
+  padding: clamp(29px, 5vw, 68px) 0 clamp(42px, 6vw, 80px);
+  gap: 22px;
+}
+.title h1 {
+  font-size: clamp(55px, 6.5vw, 92px);
+  font-weight: 500;
+  line-height: .98;
+  letter-spacing: -.045em;
+}
+.title h1 em { color: var(--wine); }
+.title > span { width: 46px; height: 1px; background: #c9979d; }
+
+.collection { margin-bottom: clamp(50px, 6vw, 83px); }
+.collectionHeading { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 22px; }
+.collectionHeading h2 { font-size: clamp(31px, 3.7vw, 52px); line-height: 1.02; font-weight: 500; letter-spacing: -.025em; }
+.collectionActions { display: flex; gap: 13px; align-items: center; }
+.scrollActions { display: flex; gap: 6px; }
+.viewAll { white-space: nowrap; padding-inline: 17px; }
+
+.filmRow {
+  display: flex;
+  gap: 19px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #dcb6ba transparent;
+  scrollbar-width: thin;
+  padding: 4px 2px 13px;
+  scroll-behavior: smooth;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  min-width: 0;
+  flex: 0 0 calc((100% - 44px) / 3.35);
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+.thumbnail { display: block; position: relative; width: 100%; aspect-ratio: 3 / 2; background: #5a363a; border-radius: 10px; overflow: hidden; isolation: isolate; }
+.thumbnail img { object-fit: cover; transition: transform .65s cubic-bezier(.2,.75,.3,1); }
+.card:hover img { transform: scale(1.055); }
+.thumbnailShade { position: absolute; inset: 0; background: linear-gradient(0deg, #18090c3b, transparent 50%); transition: background .3s; }
+.play { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%,-50%); display: grid; place-items: center; width: 49px; height: 49px; background: #18111291; border: 1px solid #ffffff7d; color: white; border-radius: 50%; backdrop-filter: blur(5px); transition: background .25s, transform .25s; }
+.play svg { margin-left: 2px; }
+.card:hover .play { background: var(--wine); transform: translate(-50%,-50%) scale(1.09); }
+.duration { position: absolute; right: 10px; bottom: 10px; background: #181112a1; color: white; font-size: 10px; padding: 4px 7px; border-radius: 4px; }
+.metadata { padding: 13px 3px 0; display: flex; flex-direction: column; gap: 6px; }
+.details { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 7px; color: #72575a; font-size: 10px; font-weight: 500; letter-spacing: .025em; line-height: 1.45; }
+.details > span { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--wine); align-self: center; }
+.coupleName { font-size: clamp(23px, 2.2vw, 34px); line-height: 1.06; letter-spacing: -.025em; font-weight: 600; color: var(--ink); transition: color .25s; }
+.card:hover .coupleName { color: var(--wine); }
+
+.expandedCollection { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 29px 19px; padding: 4px 2px; }
+.expandedCollection .card { width: 100%; }
+
+.archive { border-top: 1px solid var(--line); padding-top: 27px; }
+.categories { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.categories button { border: 1px solid var(--line); border-radius: 999px; color: #72575a; font-size: 12px; padding: 8px 14px; cursor: pointer; transition: color .2s, background .2s; }
+.categories button:hover { background: #faeeee; color: var(--wine); }
+.categories button.selectedCategory { background: var(--wine); color: white; border-color: var(--wine); }
+
+.playerInfo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin: 22px 0 10px; }
+.playerInfo h3 { font-size: 25px; line-height: 1.1; }
+.playerMetadata { margin-top: 8px; color: #72575a; font-size: 12px; }
+.playerActions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.synopsis { color: #72575a; font-size: 14px; line-height: 1.6; }
+.suggestions { margin-top: 23px; padding-top: 17px; border-top: 1px solid var(--line); }
+.suggestions h3 { font-size: 29px; margin-bottom: 13px; }
+.suggestionRow { display: flex; gap: 12px; overflow-x: auto; padding: 2px 2px 10px; scrollbar-width: thin; }
+.suggestion { flex: 0 0 142px; display: block; text-align: left; cursor: pointer; font-size: 12px; color: var(--ink); }
+.suggestion img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 5px; margin-bottom: 7px; }
+
+@media (max-width: 920px) {
+  .card { flex-basis: calc((100% - 19px) / 2.35); }
+  .expandedCollection { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .title { padding: 30px 0 39px; gap: 15px; }
+  .title h1 { font-size: 55px; }
+  .collection { margin-bottom: 46px; }
+  .collectionHeading { gap: 7px; margin-bottom: 16px; }
+  .collectionHeading h2 { font-size: clamp(28px, 7.3vw, 38px); }
+  .collectionActions { gap: 6px; }
+  .scrollActions { gap: 3px; }
+  .scrollActions button { width: 33px; height: 33px; }
+  .viewAll { padding: 7px 12px; font-size: 12px; }
+  .viewAll svg { display: none; }
+  .filmRow { gap: 12px; }
+  .card { flex-basis: 75%; }
+  .metadata { padding-top: 10px; gap: 6px; }
+  .expandedCollection { gap: 22px 12px; }
+  .expandedCollection .coupleName { font-size: 23px; }
+  .expandedCollection .details { font-size: 10px; }
+  .expandedCollection .play { width: 40px; height: 40px; }
+  .playerInfo h3 { font-size: 22px; }
+  .archive { padding-top: 20px; }
+}

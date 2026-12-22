@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Footer } from "./_components/footer";
-import { Navbar } from "./_components/navbar";
+import { SiteChrome } from "./_components/site-chrome";
 import { QuoteProvider } from "./_components/quote-provider";
 import "./globals.css";
 
@@ -15,9 +14,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en">
       <body className="flex min-h-screen flex-col antialiased">
         <QuoteProvider>
-          <Navbar />
-          <div className="flex-1">{children}</div>
-          <Footer />
+          <SiteChrome>{children}</SiteChrome>
         </QuoteProvider>
       </body>
     </html>
